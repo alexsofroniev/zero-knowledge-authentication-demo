@@ -1,0 +1,582 @@
+.auth-demo {
+  margin: 0 auto;
+  padding: 20px;
+  font-family: "JetBrains Mono", monospace;
+  min-height: 100vh;
+  max-width: 100%;
+}
+
+.demo-header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.demo-header h1 {
+  font-size: 2.5rem;
+  margin-top: 0;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+}
+
+.demo-header p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-weight: 500;
+}
+
+.demo-container {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 0 20px;
+  max-width: calc(100vw - 40px);
+}
+
+/* Main Layout */
+.main-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.left-panel {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.right-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 30px;
+}
+
+.content-section {
+  flex: 0 0 500px;
+  min-width: 0;
+}
+
+.database-section {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Device Selector */
+.device-selector {
+  margin-bottom: 0;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.device-selector h4 {
+  margin: 0 0 15px 0;
+  color: #333;
+}
+
+.device-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.device-buttons.vertical {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.device-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 15px 20px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.device-btn:hover {
+  border-color: #007bff;
+  transform: translateY(-2px);
+}
+
+.device-btn.active {
+  border-color: #007bff;
+  background: #e7f1ff;
+}
+
+.device-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.device-name {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: left;
+  flex: 1;
+}
+
+/* Current Device */
+.current-device {
+  margin-bottom: 0;
+  padding: 15px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px;
+}
+
+.current-device h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.session-indicator {
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* Auth Form */
+.auth-form {
+  width: 100%;
+  margin: 0;
+}
+
+.mode-selector {
+  display: flex;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #e9ecef;
+}
+
+.mode-selector button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mode-selector button.active {
+  background: #007bff;
+  color: white;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Password Strength */
+.password-strength {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.strength-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 60px;
+}
+
+/* Demo Hint */
+.demo-hint {
+  background: #e7f1ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #007bff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Auth Button */
+.auth-button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Error Message */
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 15px;
+  border-left: 4px solid #c33;
+}
+
+/* User Dashboard */
+.user-dashboard {
+  width: 100%;
+  margin: 0;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.dashboard-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.logout-btn:hover {
+  background: #c82333;
+}
+
+/* User Profile */
+.user-profile {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.user-profile h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.profile-view .profile-field {
+  display: flex;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.profile-field label {
+  font-weight: 600;
+  color: #555;
+  min-width: 120px;
+}
+
+.profile-field span {
+  color: #333;
+}
+
+.btn-edit {
+  margin-top: 15px;
+  padding: 8px 16px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.profile-edit input,
+.profile-edit textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 2px solid #e9ecef;
+  border-radius: 6px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-save {
+  padding: 8px 16px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  padding: 8px 16px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Device Sessions */
+.device-sessions {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.device-sessions h4 {
+  margin-top: 0;
+  color: #333;
+}
+
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.session-item:last-child {
+  border-bottom: none;
+}
+
+/* Database View */
+.database-view {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #ffc107;
+  height: fit-content;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.database-view h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.database-view p {
+  color: #666;
+  font-style: italic;
+}
+
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.db-user {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.db-user div {
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  font-family: "JetBrains Mono", monospace;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.no-users {
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Info Section */
+.info-section {
+  background: #e7f1ff;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #007bff;
+}
+
+.info-section h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.info-section ul {
+  padding-left: 20px;
+}
+
+.info-section li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.info-section strong {
+  color: #007bff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .left-panel {
+    flex: none;
+    width: 100%;
+  }
+
+  .right-panel {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .content-section {
+    flex: none;
+    width: 100%;
+  }
+
+  .database-section {
+    flex: none;
+    width: 100%;
+  }
+
+  .database-view {
+    max-height: 50vh;
+  }
+
+  .device-buttons.vertical {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .device-btn {
+    flex-direction: column;
+    min-width: 100px;
+    width: auto;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .device-icon {
+    font-size: 2rem;
+  }
+
+  .device-name {
+    text-align: center;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .session-item {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .edit-buttons {
+    flex-direction: column;
+  }
+
+  .current-device h3 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .session-indicator {
+    align-self: flex-start;
+  }
+}
+
+/* No Profile */
+.no-profile {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 40px 20px;
+}
